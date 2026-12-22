@@ -1,0 +1,36 @@
+[package]
+name = "ps100_tester"
+version = "3.1.0"
+edition = "2021"
+description = "PS100 伺服致動器測試程式（RS-485 Modbus RTU）"
+
+[lib]
+name = "ps100_tester"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ps100_tester"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+egui_plot = "0.39"
+serialport = { version = "4.10", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "0.18"
+resvg = { version = "0.51", default-features = false, features = ["text", "raster-images"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["eframe", "wgpu", "snapshot"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

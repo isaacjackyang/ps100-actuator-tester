@@ -1,0 +1,16 @@
+# 編譯產物
+target/
+*.exe
+__pycache__/
+
+# 執行時產生的資料（每台機器不同）
+logs/
+reports/
+sim/
+*_settings.json
+tester_settings.json
+drive_params_last.csv
+vibration_baseline.json
+trial_run_log*.json
+*.tmp
+*.bak
